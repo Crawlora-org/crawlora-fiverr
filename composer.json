@@ -1,0 +1,43 @@
+{
+  "name": "crawlora/fiverr",
+  "description": "PHP client for Crawlora's hosted Fiverr API. Access freelance gig search, gig details, and public seller profiles.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "fiverr",
+    "fiverr-api",
+    "fiverr-scraper",
+    "fiverr-data",
+    "fiverr-freelance-gig-search",
+    "fiverr-gig-details",
+    "fiverr-public-seller-profiles"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Fiverr\\": "php/src/Crawlora/Fiverr/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Fiverr\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=fiverr-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-fiverr",
+    "docs": "https://github.com/Crawlora-org/crawlora-fiverr/blob/main/php/README.md"
+  }
+}
