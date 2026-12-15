@@ -1,0 +1,606 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.GigPackage": {
+      "properties": {
+        "delivery_days": {
+          "description": "Delivery time of the package, in days.",
+          "type": "integer"
+        },
+        "description": {
+          "description": "What the package includes, as written by the seller.",
+          "type": "string"
+        },
+        "price": {
+          "description": "Package price in dollars.",
+          "type": "number"
+        },
+        "tier": {
+          "description": "Name of the pricing tier, usually Basic, Standard or Premium.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the package as Fiverr shows it.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.GigResponse": {
+      "properties": {
+        "category_name": {
+          "description": "Name of the Fiverr category the gig is listed in.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Gig description written by the seller.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the page's Perseus props the typed result does not model,\nmirroring the upstream object (FAQ, reviews and rating breakdowns, package extras and requirements, seller stats, related gigs, metadata and anything else Fiverr sends). Arrays are aligned by index with\n`null` where an element has nothing extra.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Fiverr gig id.",
+          "type": "string"
+        },
+        "images": {
+          "description": "URLs of the images in the gig gallery.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_pro": {
+          "description": "Whether the gig is part of Fiverr Pro.",
+          "type": "boolean"
+        },
+        "orders_in_queue": {
+          "description": "Number of orders currently in the queue for the gig.",
+          "type": "integer"
+        },
+        "packages": {
+          "description": "Pricing packages the gig offers, one per tier.",
+          "items": {
+            "$ref": "#/definitions/fiverr.GigPackage"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "description": "Average rating of the gig.",
+          "type": "number"
+        },
+        "review_count": {
+          "description": "Number of reviews the gig has received.",
+          "type": "integer"
+        },
+        "seller": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/fiverr.GigSeller"
+            }
+          ],
+          "description": "Seller who offers the gig."
+        },
+        "sub_category_name": {
+          "description": "Name of the Fiverr subcategory the gig is listed in.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Search tags attached to the gig.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Gig title as shown on the gig page.",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the gig page on Fiverr.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.GigSeller": {
+      "properties": {
+        "country": {
+          "description": "Seller's country code, such as `BD`.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Seller's profile description.",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Seller's display name.",
+          "type": "string"
+        },
+        "languages": {
+          "description": "Language codes the seller speaks, such as `en`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "level": {
+          "description": "Seller level: `new_seller`, `level_one_seller`, `level_two_seller` or `top_rated_seller`.",
+          "enum": [
+            "new_seller",
+            "level_one_seller",
+            "level_two_seller",
+            "top_rated_seller"
+          ],
+          "type": "string"
+        },
+        "profile_image": {
+          "description": "URL of the seller's profile image.",
+          "type": "string"
+        },
+        "rating": {
+          "description": "Seller's average rating.",
+          "type": "number"
+        },
+        "response_time_hours": {
+          "description": "Typical time the seller takes to respond, in hours.",
+          "type": "integer"
+        },
+        "review_count": {
+          "description": "Number of reviews the seller has received.",
+          "type": "integer"
+        },
+        "username": {
+          "description": "Seller's Fiverr username.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.GigSummary": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "is_pro": {
+          "type": "boolean"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "review_count": {
+          "type": "integer"
+        },
+        "seller_country": {
+          "type": "string"
+        },
+        "seller_image": {
+          "type": "string"
+        },
+        "seller_level": {
+          "enum": [
+            "new_seller",
+            "level_one_seller",
+            "level_two_seller",
+            "top_rated_seller"
+          ],
+          "type": "string"
+        },
+        "seller_name": {
+          "type": "string"
+        },
+        "seller_username": {
+          "type": "string"
+        },
+        "starting_price": {
+          "type": "number"
+        },
+        "sub_category_id": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every member of the page's Perseus props the typed result does not model,\nmirroring the upstream object (search filters and counts, listing metadata, every gig member beyond the mapped ones such as extra assets, packages and badges, and anything else Fiverr sends). Arrays are aligned by index with\n`null` where an element has nothing extra.",
+          "type": "object"
+        },
+        "gigs": {
+          "items": {
+            "$ref": "#/definitions/fiverr.GigSummary"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.SellerResponse": {
+      "properties": {
+        "approved_gigs_count": {
+          "type": "integer"
+        },
+        "country": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every member of the page's Perseus props the typed result does not model,\nmirroring the upstream object (education, certifications, skills, portfolio, reviews and rating breakdowns, response and delivery stats, the gig nodes beyond their ids, and anything else Fiverr sends). Arrays are aligned by index with\n`null` where an element has nothing extra.",
+          "type": "object"
+        },
+        "gig_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hourly_rate": {
+          "type": "number"
+        },
+        "is_pro": {
+          "type": "boolean"
+        },
+        "is_verified": {
+          "type": "boolean"
+        },
+        "joined_at": {
+          "type": "string"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            "new_seller",
+            "level_one_seller",
+            "level_two_seller",
+            "top_rated_seller"
+          ],
+          "type": "string"
+        },
+        "one_liner_title": {
+          "type": "string"
+        },
+        "profile_image": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.gigResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fiverr.GigResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fiverr.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "fiverr.sellerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/fiverr.SellerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/fiverr/gig/{username}/{slug}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Fiverr gig detail page: title, description, category, pricing packages (basic/standard/premium tiers with price and delivery time), rating, review count, orders in queue, tags, gallery images, and a seller summary (level, rating, response time, languages). Seller level uses the same values on the search, seller and gig endpoints: level_one_seller, level_two_seller, top_rated_seller, or new_seller.",
+        "operationId": "fiverr-gig",
+        "parameters": [
+          {
+            "description": "Fiverr seller username, e.g. from a search result's seller_username field",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "inshape_studio"
+          },
+          {
+            "description": "Fiverr gig URL slug, the trailing path segment after the username in a gig URL",
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "do-modern-minimalist-logo-design-for-your-business"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fiverr.gigResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fiverr gig detail",
+        "tags": [
+          "fiverr"
+        ]
+      }
+    },
+    "/fiverr/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Fiverr's public gig listings by free-text keyword, returning gig summaries (title, seller username, seller level, rating, review count, starting price, category, thumbnail image). Seller level uses the same values on the search, seller and gig endpoints: level_one_seller, level_two_seller, top_rated_seller, or new_seller.",
+        "operationId": "fiverr-search",
+        "parameters": [
+          {
+            "description": "Free-text gig search keyword",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "logo design"
+          },
+          {
+            "description": "1-based result page. Defaults to 1.",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 2
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fiverr.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Fiverr gigs",
+        "tags": [
+          "fiverr"
+        ]
+      }
+    },
+    "/fiverr/seller/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Fiverr seller profile: display name, one-liner title, description, country, seller level, verification status, hourly rate, spoken languages, join date, and the seller's gig ids. Seller level uses the same values on the search, seller and gig endpoints: level_one_seller, level_two_seller, top_rated_seller, or new_seller.",
+        "operationId": "fiverr-seller",
+        "parameters": [
+          {
+            "description": "Fiverr seller username, e.g. from a search result's seller_username field",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "inshape_studio"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/fiverr.sellerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Fiverr seller profile",
+        "tags": [
+          "fiverr"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "fiverr"
+    }
+  ]
+}

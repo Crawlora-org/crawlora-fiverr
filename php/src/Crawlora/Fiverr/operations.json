@@ -1,0 +1,123 @@
+{
+  "platform": "fiverr",
+  "operationCount": 3,
+  "operationIds": [
+    "fiverr-gig",
+    "fiverr-search",
+    "fiverr-seller"
+  ],
+  "methods": {
+    "gig": "fiverr-gig",
+    "search": "fiverr-search",
+    "seller": "fiverr-seller"
+  },
+  "operations": {
+    "fiverr-gig": {
+      "id": "fiverr-gig",
+      "method": "GET",
+      "path": "/fiverr/gig/{username}/{slug}",
+      "pathParams": [
+        "username",
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Fiverr seller username, e.g. from a search result's seller_username field",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "inshape_studio"
+        },
+        {
+          "description": "Fiverr gig URL slug, the trailing path segment after the username in a gig URL",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "do-modern-minimalist-logo-design-for-your-business"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fiverr-search": {
+      "id": "fiverr-search",
+      "method": "GET",
+      "path": "/fiverr/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text gig search keyword",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "logo design"
+        },
+        {
+          "description": "1-based result page. Defaults to 1.",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 2
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "fiverr-seller": {
+      "id": "fiverr-seller",
+      "method": "GET",
+      "path": "/fiverr/seller/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Fiverr seller username, e.g. from a search result's seller_username field",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "inshape_studio"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
