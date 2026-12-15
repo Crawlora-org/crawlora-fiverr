@@ -37,7 +37,7 @@ if not api_key:
 with FiverrClient(api_key=api_key) as client:
     result_1 = client.search(q='logo design')
     print(result_1)
-    result_2 = client.seller(username='inshape_studio')
+    result_2 = client.gig(username='inshape_studio', slug='do-modern-minimalist-logo-design-for-your-business')
     print(result_2)
 ```
 

@@ -224,7 +224,7 @@ _PLATFORM_EXAMPLES = {
     ),
     "courtyard": (
         ("courtyard-recently-listed", {"limit": 3}),
-        ("courtyard-market-search", {"body": {"q": "Pikachu", "page_size": 3}}),
+        ("courtyard-market-search", {"body": {"q": "Pikachu", "page_size": 24}}),
     ),
     "cbssports": (
         ("cbssports-news", {}),
@@ -232,7 +232,10 @@ _PLATFORM_EXAMPLES = {
     ),
     "fiverr": (
         ("fiverr-search", {"q": "logo design"}),
-        ("fiverr-seller", {"username": "inshape_studio"}),
+        ("fiverr-gig", {
+            "username": "inshape_studio",
+            "slug": "do-modern-minimalist-logo-design-for-your-business",
+        }),
     ),
     "apple-maps": (
         ("apple-maps-search", {"query": "coffee", "latitude": 47.6062, "longitude": -122.3321, "limit": 3}),

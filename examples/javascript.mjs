@@ -6,5 +6,5 @@ const client = new FiverrClient({ apiKey });
 
   const search = await client.search({ q: "logo design" });
   console.log("search", search);
-  const seller = await client.seller({ username: "inshape_studio" });
-  console.log("seller", seller);
+  const gig = await client.gig({ username: "inshape_studio", slug: "do-modern-minimalist-logo-design-for-your-business" });
+  console.log("gig", gig);

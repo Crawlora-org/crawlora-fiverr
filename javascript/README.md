@@ -32,7 +32,7 @@ if (!apiKey) throw new Error("Set CRAWLORA_API_KEY before running this example."
 const client = new FiverrClient({ apiKey });
 const result1 = await client.search({ q: "logo design" });
 console.log(result1);
-const result2 = await client.seller({ username: "inshape_studio" });
+const result2 = await client.gig({ username: "inshape_studio", slug: "do-modern-minimalist-logo-design-for-your-business" });
 console.log(result2);
 ```
 
